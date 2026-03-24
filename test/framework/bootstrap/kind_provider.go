@@ -81,6 +81,13 @@ func WithDualStackFamily() KindClusterOption {
 	})
 }
 
+// WithExtraPortMappings implements a New Option that instruct the kindClusterProvider to set extra mounts.
+func WithExtraMounts(mounts []kindv1.Mount) KindClusterOption {
+	return kindClusterOptionAdapter(func(k *KindClusterProvider) {
+		k.extraMounts = mounts
+	})
+}
+
 // WithExtraPortMappings implements a New Option that instruct the kindClusterProvider to set extra port forward mappings.
 func WithExtraPortMappings(mappings []kindv1.PortMapping) KindClusterOption {
 	return kindClusterOptionAdapter(func(k *KindClusterProvider) {
@@ -117,6 +124,7 @@ type KindClusterProvider struct {
 	ipFamily          kindv1.ClusterIPFamily
 	logFolder         string
 	extraPortMappings []kindv1.PortMapping
+	extraMounts       []kindv1.Mount
 }
 
 // Create a Kubernetes cluster using kind.
@@ -146,6 +154,7 @@ func (k *KindClusterProvider) createKindCluster() {
 			{
 				Role:              kindv1.ControlPlaneRole,
 				ExtraPortMappings: k.extraPortMappings,
+				ExtraMounts:       k.extraMounts,
 			},
 		},
 	}

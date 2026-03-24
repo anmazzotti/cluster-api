@@ -56,6 +56,9 @@ type CreateKindBootstrapClusterAndLoadImagesInput struct {
 	// LogFolder where to dump logs in case of errors
 	LogFolder string
 
+	// ExtraMounts specifies the extra mounts for the kind node.
+	ExtraMounts []kindv1.Mount
+
 	// ExtraPortMappings specifies the port forward configuration of the kind node.
 	ExtraPortMappings []kindv1.PortMapping
 
